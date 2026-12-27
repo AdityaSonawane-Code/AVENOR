@@ -18,6 +18,7 @@ import {
 } from 'lucide-react'
 
 import MegaNavbar from '../components/layout/MegaNavbar'
+import SEO from '../components/SEO'
 
 const serviceData = {
   'ai-automation': {
@@ -480,8 +481,9 @@ export default function ServicePage() {
 
   const Icon = service.icon
 
-  return (
-    <>
+    return (
+    <div className="min-h-screen overflow-hidden bg-[var(--bg-primary)] text-[var(--text-primary)]">
+      <SEO title={service.title} description={service.description} />
       <MegaNavbar />
 
       <main>
@@ -728,7 +730,8 @@ export default function ServicePage() {
         </section>
       </main>
 
-      <ServiceFooter />
-    </>
-  )
+          <ServiceFooter />
+    </div>
+  
+)
 }

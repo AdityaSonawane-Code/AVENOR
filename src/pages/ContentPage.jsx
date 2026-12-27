@@ -38,6 +38,7 @@ import {
 } from 'lucide-react'
 
 import MegaNavbar from '../components/layout/MegaNavbar'
+import SEO from '../components/SEO'
 
 const pageData = {
   technology: {
@@ -430,8 +431,9 @@ export default function ContentPage({ section }) {
 
   const PageIcon = page.icon
 
-  return (
+    return (
     <div className="min-h-screen overflow-hidden bg-[var(--bg-primary)] text-[var(--text-primary)]">
+      <SEO title={page.title} description={page.description} />
       <MegaNavbar />
 
       <main className="pt-[78px]">
