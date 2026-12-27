@@ -1,6 +1,5 @@
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<?xml version="1.0" encoding="UTF-8"?>
 
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://avenor-nu.vercel.app/</loc><priority>1.0</priority></url>
 
   <!-- Services -->
@@ -52,5 +51,4 @@
   <url><loc>https://avenor-nu.vercel.app/resources/faqs</loc></url>
   <url><loc>https://avenor-nu.vercel.app/resources/project-process</loc></url>
   <url><loc>https://avenor-nu.vercel.app/resources/service-overview</loc></url>
-
 </urlset>
