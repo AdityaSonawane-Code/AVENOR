@@ -1,0 +1,57 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <url><loc>https://avenor-nu.vercel.app/</loc><priority>1.0</priority></url>
+
+  <!-- Services -->
+  <url><loc>https://avenor-nu.vercel.app/services/ai-automation</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/services/ai-agent-development</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/services/it-consulting</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/services/custom-software-development</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/services/data-analytics</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/services/system-integration</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/services/ai-chatbot-development</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/services/business-process-automation</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/services/web-application-development</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/services/api-development</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/services/ai-strategy-consulting</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/services/digital-transformation</loc></url>
+
+  <!-- Technology -->
+  <url><loc>https://avenor-nu.vercel.app/technology/generative-ai</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/technology/large-language-models</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/technology/rag</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/technology/intelligent-ai-agents</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/technology/cloud-infrastructure</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/technology/api-integrations</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/technology/data-engineering</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/technology/security-governance</loc></url>
+
+  <!-- Industries -->
+  <url><loc>https://avenor-nu.vercel.app/industries/real-estate</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/industries/healthcare</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/industries/education</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/industries/professional-services</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/industries/ecommerce-retail</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/industries/manufacturing</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/industries/logistics</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/industries/startups-smes</loc></url>
+
+  <!-- Company -->
+  <url><loc>https://avenor-nu.vercel.app/company/about</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/company/our-approach</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/company/our-work</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/company/case-studies</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/company/careers</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/company/contact</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/company/book-consultation</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/company/request-quote</loc></url>
+
+  <!-- Resources -->
+  <url><loc>https://avenor-nu.vercel.app/resources/insights</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/resources/faqs</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/resources/project-process</loc></url>
+  <url><loc>https://avenor-nu.vercel.app/resources/service-overview</loc></url>
+
+</urlset>
