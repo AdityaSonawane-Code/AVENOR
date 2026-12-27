@@ -26,6 +26,7 @@ import {
 } from 'lucide-react'
 
 import MegaNavbar from './components/layout/MegaNavbar'
+import SEO from './components/SEO'
 
 // Replace this with your actual business email before publishing.
 const CONTACT_EMAIL = 'your-email@example.com'
@@ -1601,6 +1602,10 @@ function GoToTop() {
 function HomePage() {
   return (
     <>
+      <SEO
+        title="AI Automation & IT Consulting"
+        description="AVENOR helps businesses transform operations with AI automation, intelligent agents, custom software, data analytics and IT consulting."
+      />
       <MegaNavbar />
 
       <main>
