@@ -390,7 +390,7 @@ function MenuLink({ item, close }) {
     <a
       href={item.href}
       onClick={close}
-      className="group flex items-start gap-3 rounded-xl p-3 transition-all duration-200 hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+      className="group flex min-h-[56px] items-start gap-3 rounded-xl p-3 transition-all duration-200 hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 sm:min-h-0"
     >
       <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-pink-500/10 text-blue-600 transition-all duration-200 group-hover:scale-105 group-hover:from-blue-500 group-hover:to-purple-500 group-hover:text-white">
         <Icon size={19} />
@@ -428,7 +428,6 @@ export default function MegaNavbar() {
     item => item.label === activeMenu
   )
 
-  // Cancel any pending dropdown closing.
   const cancelCloseTimer = () => {
     if (closeTimerRef.current) {
       clearTimeout(closeTimerRef.current)
@@ -436,7 +435,6 @@ export default function MegaNavbar() {
     }
   }
 
-  // Delay closing so the cursor can safely move into the dropdown.
   const scheduleClose = () => {
     cancelCloseTimer()
 
@@ -453,23 +451,21 @@ export default function MegaNavbar() {
     setMobileSubmenu(null)
   }
 
-  // Close the desktop menu when clicking outside the navbar.
+  // Close menus when clicking or tapping outside the navbar.
   useEffect(() => {
     function handleOutsideClick(event) {
       if (
         headerRef.current &&
         !headerRef.current.contains(event.target)
       ) {
-        setActiveMenu(null)
-        setMobileOpen(false)
-        setMobileSubmenu(null)
+        closeMenus()
       }
     }
 
-    document.addEventListener('mousedown', handleOutsideClick)
+    document.addEventListener('pointerdown', handleOutsideClick)
 
     return () => {
-      document.removeEventListener('mousedown', handleOutsideClick)
+      document.removeEventListener('pointerdown', handleOutsideClick)
     }
   }, [])
 
@@ -485,6 +481,32 @@ export default function MegaNavbar() {
 
     return () => {
       document.removeEventListener('keydown', handleEscape)
+    }
+  }, [])
+
+  // Close the appropriate menu when switching between mobile and desktop.
+  useEffect(() => {
+    function handleResize() {
+      cancelCloseTimer()
+
+      if (window.innerWidth >= 1280) {
+        setMobileOpen(false)
+        setMobileSubmenu(null)
+      } else {
+        setActiveMenu(null)
+      }
+    }
+
+    window.addEventListener('resize', handleResize)
+
+    return () => {
+      window.removeEventListener('resize', handleResize)
+    }
+  }, [])
+
+  // Clear pending timers when the component is removed.
+  useEffect(() => {
+    return () => {
       cancelCloseTimer()
     }
   }, [])
@@ -496,27 +518,35 @@ export default function MegaNavbar() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: 'easeOut' }}
       onMouseEnter={cancelCloseTimer}
-      onMouseLeave={scheduleClose}
+      onMouseLeave={() => {
+        if (window.matchMedia('(min-width: 1280px)').matches) {
+          scheduleClose()
+        }
+      }}
       className="fixed inset-x-0 top-0 z-[100] border-b border-[var(--border-color)] bg-[var(--bg-primary)]"
     >
       {/* MAIN NAVBAR */}
-      <div className="container-main flex h-[78px] items-center justify-between gap-5">
+      <div className="container-main flex h-[78px] items-center justify-between gap-3 sm:gap-5">
         <a
           href="/#home"
           onClick={closeMenus}
+          aria-label="AVENOR home"
           className="group flex shrink-0 items-center gap-2.5"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 via-purple-600 to-pink-500 text-white shadow-lg shadow-purple-500/20 transition duration-300 group-hover:rotate-12 group-hover:scale-110">
             <Sparkles size={20} />
           </span>
 
-          <span className="text-xl font-black tracking-[0.13em]">
+          <span className="text-lg font-black tracking-[0.1em] sm:text-xl sm:tracking-[0.13em]">
             AVENOR
           </span>
         </a>
 
         {/* DESKTOP NAVIGATION */}
-        <nav className="hidden h-full items-center gap-1 xl:flex">
+        <nav
+          aria-label="Main navigation"
+          className="hidden h-full items-center gap-1 xl:flex"
+        >
           {navigation.map(menu => (
             <button
               key={menu.label}
@@ -537,6 +567,7 @@ export default function MegaNavbar() {
               }}
               aria-expanded={activeMenu === menu.label}
               aria-haspopup="true"
+              aria-controls="avenor-desktop-dropdown"
               className={`flex h-full items-center gap-1.5 border-b-2 px-3 text-[13px] font-semibold transition-colors ${
                 activeMenu === menu.label
                   ? 'border-blue-600 text-blue-600'
@@ -584,12 +615,12 @@ export default function MegaNavbar() {
         </div>
 
         {/* MOBILE ACTIONS */}
-        <div className="flex items-center gap-2 xl:hidden">
+        <div className="flex shrink-0 items-center gap-2 xl:hidden">
           <button
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="rounded-full border border-[var(--border-color)] p-2.5"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-color)] transition hover:border-blue-500 hover:text-blue-600"
           >
             {theme === 'light' ? (
               <Moon size={17} />
@@ -601,15 +632,28 @@ export default function MegaNavbar() {
           <button
             type="button"
             onClick={() => {
+              cancelCloseTimer()
               setMobileOpen(current => !current)
               setMobileSubmenu(null)
               setActiveMenu(null)
             }}
-            aria-label="Toggle mobile navigation"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="rounded-full border border-[var(--border-color)] p-2.5"
+            aria-controls="avenor-mobile-navigation"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-color)] transition hover:border-blue-500 hover:text-blue-600"
           >
-            {mobileOpen ? <X size={19} /> : <Menu size={19} />}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={mobileOpen ? 'close' : 'open'}
+                initial={{ opacity: 0, rotate: -90, scale: 0.8 }}
+                animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                exit={{ opacity: 0, rotate: 90, scale: 0.8 }}
+                transition={{ duration: 0.15 }}
+                className="flex items-center justify-center"
+              >
+                {mobileOpen ? <X size={19} /> : <Menu size={19} />}
+              </motion.span>
+            </AnimatePresence>
           </button>
         </div>
       </div>
@@ -618,6 +662,7 @@ export default function MegaNavbar() {
       <AnimatePresence>
         {activeNavigation && (
           <motion.div
+            id="avenor-desktop-dropdown"
             initial={{ opacity: 0, y: -7 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -7 }}
@@ -670,7 +715,7 @@ export default function MegaNavbar() {
                 <a
                   href={activeNavigation.featured.href}
                   onClick={closeMenus}
-                  className="group mt-7 inline-flex w-fit items-center gap-2 text-xs font-bold text-blue-600"
+                  className="group mt-7 inline-flex min-h-11 w-fit items-center gap-2 text-xs font-bold text-blue-600"
                 >
                   Explore more
                   <ArrowRight
@@ -688,13 +733,14 @@ export default function MegaNavbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="avenor-mobile-navigation"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
-            className="max-h-[calc(100vh-78px)] overflow-y-auto border-t border-[var(--border-color)] bg-[var(--bg-primary)] xl:hidden"
+            transition={{ duration: 0.25, ease: 'easeInOut' }}
+            className="max-h-[calc(100vh-78px)] max-h-[calc(100dvh-78px)] overflow-y-auto overscroll-contain border-t border-[var(--border-color)] bg-[var(--bg-primary)] xl:hidden"
           >
-            <div className="container-main space-y-2 py-5">
+            <div className="container-main space-y-2 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4 sm:py-5">
               {navigation.map(menu => (
                 <div
                   key={menu.label}
@@ -702,21 +748,20 @@ export default function MegaNavbar() {
                 >
                   <button
                     type="button"
-                    onClick={() =>
-                      setMobileSubmenu(
-                        mobileSubmenu === menu.label
-                          ? null
-                          : menu.label
+                    onClick={() => {
+                      setMobileSubmenu(current =>
+                        current === menu.label ? null : menu.label
                       )
-                    }
+                    }}
                     aria-expanded={mobileSubmenu === menu.label}
-                    className="flex w-full items-center justify-between py-3 text-left text-sm font-semibold"
+                    aria-controls={`mobile-submenu-${menu.label.toLowerCase()}`}
+                    className="flex min-h-[52px] w-full items-center justify-between rounded-lg px-2 py-3 text-left text-sm font-semibold transition-colors hover:bg-blue-500/5 hover:text-blue-600"
                   >
                     {menu.label}
 
                     <ChevronDown
                       size={17}
-                      className={`transition-transform ${
+                      className={`transition-transform duration-200 ${
                         mobileSubmenu === menu.label
                           ? 'rotate-180 text-blue-600'
                           : ''
@@ -724,18 +769,19 @@ export default function MegaNavbar() {
                     />
                   </button>
 
-                  <AnimatePresence>
+                  <AnimatePresence initial={false}>
                     {mobileSubmenu === menu.label && (
                       <motion.div
+                        id={`mobile-submenu-${menu.label.toLowerCase()}`}
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.2 }}
+                        transition={{ duration: 0.22, ease: 'easeInOut' }}
                         className="overflow-hidden"
                       >
                         {menu.groups.map(group => (
                           <div key={group.title} className="pb-3">
-                            <p className="mb-2 mt-3 text-[10px] font-bold tracking-widest text-blue-600">
+                            <p className="mb-2 mt-3 px-3 text-[10px] font-bold tracking-widest text-blue-600">
                               {group.title}
                             </p>
 
@@ -749,13 +795,22 @@ export default function MegaNavbar() {
                           </div>
                         ))}
 
+                        {/* MOBILE FEATURED LINK */}
                         <a
                           href={menu.featured.href}
                           onClick={closeMenus}
-                          className="mb-3 flex items-center gap-2 rounded-xl bg-blue-500/5 p-4 text-xs font-semibold text-blue-600"
+                          className="mb-3 flex min-h-[60px] items-center justify-between gap-3 rounded-xl border border-blue-500/10 bg-gradient-to-r from-blue-500/5 via-purple-500/5 to-pink-500/5 p-4 text-xs font-semibold text-blue-600 transition hover:border-blue-500/30"
                         >
-                          {menu.featured.title}
-                          <ArrowUpRight size={15} />
+                          <span className="min-w-0">
+                            <span className="mb-1 block text-[9px] font-bold tracking-widest text-blue-500">
+                              {menu.featured.eyebrow}
+                            </span>
+                            <span className="block">
+                              {menu.featured.title}
+                            </span>
+                          </span>
+
+                          <ArrowUpRight size={17} className="shrink-0" />
                         </a>
                       </motion.div>
                     )}
@@ -763,13 +818,17 @@ export default function MegaNavbar() {
                 </div>
               ))}
 
+              {/* MOBILE CONTACT CTA */}
               <a
                 href="/#contact"
                 onClick={closeMenus}
-                className="flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 px-5 py-4 text-sm font-bold text-white"
+                className="group mt-4 flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 px-5 py-4 text-sm font-bold text-white shadow-lg shadow-blue-500/20 transition hover:-translate-y-0.5"
               >
                 Let's Talk
-                <ArrowUpRight size={16} />
+                <ArrowUpRight
+                  size={16}
+                  className="transition-transform group-hover:translate-x-1"
+                />
               </a>
             </div>
           </motion.div>

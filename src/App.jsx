@@ -322,7 +322,7 @@ function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[calc(100svh-80px)] items-center overflow-hidden pt-6 sm:pt-8"
+      className="relative flex min-h-[calc(100svh-80px)] items-center overflow-hidden pt-[105px] sm:pt-[110px] lg:pt-8"
     >
       <motion.div
         animate={{
@@ -348,7 +348,7 @@ function Hero() {
         className="pointer-events-none absolute -bottom-20 -left-40 h-[450px] w-[450px] rounded-full bg-pink-500/10 blur-[130px]"
       />
 
-      <div className="container-main relative grid items-center gap-12 py-10 sm:py-12 lg:grid-cols-[1.15fr_0.85fr]">
+      <div className="container-main relative grid items-center gap-10 py-8 sm:gap-12 sm:py-10 lg:grid-cols-[1.15fr_0.85fr]">
         <motion.div
           initial={{ opacity: 0, y: 45 }}
           animate={{ opacity: 1, y: 0 }}
