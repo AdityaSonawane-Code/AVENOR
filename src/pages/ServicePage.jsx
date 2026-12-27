@@ -199,6 +199,187 @@ const serviceData = {
       'A more connected technology environment',
     ],
   },
+
+  'ai-chatbot-development': {
+    number: '07',
+    title: 'AI Chatbot Development',
+    subtitle: 'Create smarter conversations for your business.',
+    description:
+      'Build AI-powered chatbots that help customers find information, answer common questions and interact with your business through intelligent conversational experiences.',
+    icon: Bot,
+    accent: 'from-purple-500 to-pink-500',
+    problems: [
+      'Customers repeatedly ask similar questions.',
+      'Website visitors struggle to find relevant information.',
+      'Support teams handle too many routine enquiries.',
+      'Businesses need better digital customer experiences.',
+    ],
+    capabilities: [
+      'Custom AI chatbot development',
+      'Website chatbot integration',
+      'Knowledge-base question answering',
+      'Customer support automation',
+      'Conversational AI design',
+      'Human handoff and escalation',
+    ],
+    outcomes: [
+      'More accessible business information',
+      'Consistent responses to common questions',
+      'Better customer interaction experiences',
+      'Additional support for customer service teams',
+    ],
+  },
+
+  'business-process-automation': {
+    number: '08',
+    title: 'Business Process Automation',
+    subtitle: 'Make repetitive business processes work automatically.',
+    description:
+      'Identify repetitive operational tasks and build connected workflows that help reduce manual effort, organize information and improve process consistency.',
+    icon: Workflow,
+    accent: 'from-blue-500 to-purple-500',
+    problems: [
+      'Employees repeat the same administrative tasks.',
+      'Approvals depend on manual follow-ups.',
+      'Business information moves between tools manually.',
+      'Operational processes lack consistency.',
+    ],
+    capabilities: [
+      'Workflow automation',
+      'Automated approvals',
+      'Task and process orchestration',
+      'Document and data workflows',
+      'Application integrations',
+      'Process monitoring',
+    ],
+    outcomes: [
+      'Reduced repetitive work',
+      'More organized workflows',
+      'Improved process visibility',
+      'More consistent operations',
+    ],
+  },
+
+  'web-application-development': {
+    number: '09',
+    title: 'Web Application Development',
+    subtitle: 'Build modern web applications around your ideas.',
+    description:
+      'Design and develop responsive web applications with practical functionality, reliable backend systems and interfaces tailored to your business requirements.',
+    icon: Code2,
+    accent: 'from-pink-500 to-purple-500',
+    problems: [
+      'A business needs more than a basic website.',
+      'Existing tools do not support specific workflows.',
+      'Teams need a centralized online application.',
+      'A digital product idea needs implementation.',
+    ],
+    capabilities: [
+      'Custom web application development',
+      'Responsive frontend development',
+      'Backend and API development',
+      'Database integration',
+      'Authentication and user management',
+      'Application deployment and maintenance',
+    ],
+    outcomes: [
+      'Applications tailored to business needs',
+      'Accessible digital workflows',
+      'Connected frontend and backend systems',
+      'A foundation for product growth',
+    ],
+  },
+
+  'api-development': {
+    number: '10',
+    title: 'API Development',
+    subtitle: 'Build the connections behind your digital products.',
+    description:
+      'Develop structured APIs that allow applications, services and databases to exchange information securely and reliably.',
+    icon: Layers3,
+    accent: 'from-blue-500 to-cyan-500',
+    problems: [
+      'Applications cannot exchange information easily.',
+      'A product needs a reliable backend interface.',
+      'Third-party services need custom connections.',
+      'Data access needs a consistent structure.',
+    ],
+    capabilities: [
+      'REST API development',
+      'Backend service development',
+      'API authentication and authorization',
+      'Third-party API connectivity',
+      'Database-backed endpoints',
+      'API testing and documentation',
+    ],
+    outcomes: [
+      'Structured application communication',
+      'Reusable backend functionality',
+      'Better-connected software systems',
+      'A foundation for future integrations',
+    ],
+  },
+
+  'ai-strategy-consulting': {
+    number: '11',
+    title: 'AI Strategy & Consulting',
+    subtitle: 'Find practical opportunities to introduce AI.',
+    description:
+      'Evaluate business requirements, identify suitable AI use cases and develop a realistic implementation strategy aligned with your goals and resources.',
+    icon: BrainCircuit,
+    accent: 'from-purple-500 to-blue-500',
+    problems: [
+      'Businesses are unsure where AI can help.',
+      'AI projects lack clearly defined objectives.',
+      'Technology choices are difficult to evaluate.',
+      'Teams need a practical adoption roadmap.',
+    ],
+    capabilities: [
+      'AI opportunity assessment',
+      'Business use-case identification',
+      'AI solution architecture',
+      'Technology evaluation',
+      'AI implementation roadmaps',
+      'Prototype and proof-of-concept planning',
+    ],
+    outcomes: [
+      'Clearer AI adoption priorities',
+      'Better-defined project requirements',
+      'Practical implementation direction',
+      'Technology aligned with business needs',
+    ],
+  },
+
+  'digital-transformation': {
+    number: '12',
+    title: 'Digital Transformation',
+    subtitle: 'Move business operations towards connected technology.',
+    description:
+      'Modernize business processes and technology systems through practical software, automation, integration and data-driven improvements.',
+    icon: Rocket,
+    accent: 'from-pink-500 to-blue-500',
+    problems: [
+      'Business processes depend on outdated systems.',
+      'Different departments use disconnected tools.',
+      'Manual operations make information difficult to manage.',
+      'Technology improvements lack a clear roadmap.',
+    ],
+    capabilities: [
+      'Digital readiness assessment',
+      'Process modernization',
+      'Legacy system integration',
+      'Cloud-based application planning',
+      'Business workflow digitization',
+      'Technology implementation guidance',
+    ],
+    outcomes: [
+      'More connected business systems',
+      'Modernized digital workflows',
+      'Improved information accessibility',
+      'A practical foundation for future growth',
+    ],
+  },
+
 }
 
 const process = [
@@ -536,10 +717,10 @@ export default function ServicePage() {
 
                 <Link
                   to="/#contact"
-                  className="mt-8 inline-flex items-center rounded-full bg-white px-7 py-4 text-sm font-semibold text-blue-700 transition hover:-translate-y-1"
+                  className="mt-8 inline-flex items-center rounded-full bg-white !text-blue-700 px-7 py-4 text-sm font-semibold transition hover:-translate-y-1"
                 >
                   Start a conversation
-                  <ArrowRight className="ml-2" size={17} />
+                  <ArrowRight className="ml-2 !text-blue-700" size={17} />
                 </Link>
               </div>
             </div>

@@ -1,4 +1,4 @@
-
+import ContentPage from './pages/ContentPage'
 import { Routes, Route, Navigate, Link, useLocation } from 'react-router-dom'
 import ServicePage from './pages/ServicePage'
 import { useEffect, useState } from 'react'
@@ -1628,6 +1628,11 @@ export default function App() {
       <ScrollToTop />
 
       <Routes>
+
+<Route path="/technology/:slug" element={<ContentPage section="technology" />} />
+<Route path="/industries/:slug" element={<ContentPage section="industries" />} />
+<Route path="/company/:slug" element={<ContentPage section="company" />} />
+<Route path="/resources/:slug" element={<ContentPage section="resources" />} />
         <Route path="/" element={<HomePage />} />
         <Route path="/services/:slug" element={<ServicePage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
